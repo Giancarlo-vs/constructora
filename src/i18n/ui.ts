@@ -50,11 +50,13 @@ export const NOMBRE_CATEGORIA: Record<CollectionEntry<'proyectos'>['data']['cate
   'Escenarios deportivos': { es: 'Escenarios deportivos', en: 'Sports facilities' },
   'Urbanismo y redes': { es: 'Urbanismo y redes', en: 'Urban works and utilities' },
   'Estudios y laboratorio': { es: 'Estudios y laboratorio', en: 'Studies and laboratory' },
+  'Materiales pétreos': { es: 'Materiales pétreos', en: 'Aggregates' },
 };
 
 export const NOMBRE_LINEA: Record<CollectionEntry<'servicios'>['data']['linea'], Bilingue> = {
   'Obras civiles': { es: 'Obras civiles', en: 'Civil works' },
   'Consultoría y laboratorio': { es: 'Consultoría y laboratorio', en: 'Consulting and laboratory' },
+  'Materiales de construcción': { es: 'Materiales de construcción', en: 'Construction materials' },
   Tecnología: { es: 'Tecnología', en: 'Technology' },
 };
 
@@ -92,7 +94,7 @@ export function proyectoEn(p: CollectionEntry<'proyectos'>, idioma: Idioma) {
 
 const es = {
   saltar: 'Saltar al contenido',
-  menu: { servicios: 'Servicios', proyectos: 'Proyectos', nosotros: 'Nosotros', contacto: 'Contacto', pqrs: 'PQRS' },
+  menu: { servicios: 'Servicios', proyectos: 'Proyectos', nosotros: 'Nosotros', contacto: 'Contacto', pqrs: 'PQRSF' },
   abrirMenu: 'Abrir menú',
   cotizar: 'Solicitar cotización',
   whatsapp: 'Escribir por WhatsApp',
@@ -145,7 +147,28 @@ const es = {
     parrafos: (anio: number) => [
       `La empresa fue constituida legalmente el 17 de abril de ${anio}, visionando el desarrollo que a futuro tendría la región de Urabá. Al analizar las pocas empresas de ingeniería que existían en la región, vimos la necesidad de crear una empresa que sirviera de apoyo para ejercer los controles de calidad en las obras de ingeniería que desarrollaban los municipios del Urabá antioqueño y chocoano.`,
       'Empezamos con la consultoría en suelos y el control de calidad de obras mediante nuestro laboratorio de concretos y pavimentos. Con los años fuimos creciendo y ampliando nuestros servicios, y hoy somos una empresa de consultoría, interventoría y construcción de obras civiles.',
+      'Contamos con instalaciones propias y con personal idóneo y responsable, que ha hecho que nuestros clientes nos reconozcan y nos ha llevado a expandirnos en el departamento de Antioquia y el resto del país.',
     ],
+    misionTitulo: 'Misión',
+    mision:
+      'Ser una empresa líder en la ejecución de obras civiles, la consultoría y la interventoría, y en el control de calidad de los materiales utilizados en la construcción, consolidándonos como una empresa prestadora de servicios integrales de alta calidad en los campos de la ingeniería y la geotecnia. Asimismo, buscamos establecer una excelente relación con nuestros clientes, convirtiéndonos en un proveedor de servicios confiable.',
+    visionTitulo: 'Visión',
+    vision:
+      'Somos una empresa de construcción, consultoría, interventoría y laboratorio de ingeniería civil que tiene como propósito la prestación de un excelente servicio en el área de la construcción de obras civiles, en el área de la geotecnia y en el laboratorio de suelos, concretos y pavimentos para la caracterización física y mecánica de los diferentes materiales que se utilizan en el campo de la construcción. De igual manera, presta el servicio de consultoría e interventoría a nuestros clientes en las etapas de estudio, diseños y ejecución de los proyectos.',
+    valoresAntetitulo: 'Valores corporativos',
+    valoresTitulo: 'Lo que guía nuestro trabajo.',
+    valores: [
+      { titulo: 'Calidad', texto: 'Hacemos cada obra, estudio y ensayo con rigor técnico, conforme a las normas y a lo acordado con el cliente.' },
+      { titulo: 'Responsabilidad', texto: 'Cumplimos nuestros compromisos en plazo, costo y alcance, y respondemos por los resultados de nuestro trabajo.' },
+      { titulo: 'Honestidad', texto: 'Actuamos con transparencia y ética: reportamos los resultados tal como son, sin alterarlos.' },
+      { titulo: 'Compromiso con el cliente', texto: 'Escuchamos sus necesidades y construimos relaciones de confianza a largo plazo.' },
+      { titulo: 'Seguridad', texto: 'Cuidamos la vida y la salud de nuestro personal, de nuestros clientes y de la comunidad en cada frente de trabajo.' },
+      { titulo: 'Compromiso con la región', texto: 'Contribuimos al desarrollo de la infraestructura de Urabá y de cada territorio donde trabajamos.' },
+    ],
+    selloAntetitulo: 'Certificación',
+    selloTitulo: 'Sello de Calidad Empresarial',
+    selloTexto: 'Ingesuelos Concalidad S.A.S. cuenta con la Certificación Sello de Calidad Empresarial otorgada por Compite Colombia.',
+    selloAlt: 'Certificación Sello de Calidad Empresarial Compite Colombia',
     historiaAntetitulo: 'Nuestra historia',
     historiaTitulo: 'Creciendo con la región.',
     historia: (nombre: string) => [
@@ -155,16 +178,22 @@ const es = {
         texto: `${nombre} se constituye legalmente en Apartadó, previendo el desarrollo que tendría la región de Urabá.`,
       },
       {
-        hito: 'Primeros años',
+        hito: 'Primeros dos años',
         titulo: 'Suelos y control de calidad',
         texto:
-          'Comenzamos prestando servicios de consultoría en suelos y control de calidad de obras mediante laboratorio de concretos y pavimentos.',
+          'Desde el barrio Pueblo Nuevo de Apartadó prestamos servicios de consultoría en suelos y control de calidad de obras mediante laboratorio de concretos y pavimentos.',
+      },
+      {
+        hito: 'Sede propia',
+        titulo: 'Barrio Chinita, Apartadó',
+        texto:
+          'Pasamos a nuestra sede propia en la Calle 101 No. 97-10, construida cumpliendo los requerimientos de ley para el buen funcionamiento de una empresa de este tipo.',
       },
       {
         hito: 'Hoy',
         titulo: 'Consultoría, interventoría y construcción',
         texto:
-          'Ampliamos nuestros servicios y hoy nos desempeñamos como empresa de consultoría, interventoría y construcción de obras civiles.',
+          'Ampliamos nuestros servicios y hoy nos desempeñamos como empresa de consultoría, interventoría y construcción de obras civiles, con presencia en Antioquia y el resto del país.',
       },
     ],
   },
@@ -192,7 +221,7 @@ const es = {
   pqrs: {
     descripcion: 'Presente sus peticiones, quejas, reclamos, sugerencias o felicitaciones a Ingesuelos Concalidad S.A.S.',
     antetitulo: 'Atención al cliente',
-    titulo: 'Peticiones, quejas, reclamos y sugerencias.',
+    titulo: 'Peticiones, quejas, reclamos, sugerencias y felicitaciones.',
     plazo: 'Su solicitud será radicada y respondida en un plazo máximo de 5 días hábiles.',
     codigo: 'Código',
     version: 'Versión',
@@ -239,6 +268,7 @@ const es = {
     navegacion: 'Navegación',
     contacto: 'Contacto',
     credito: 'Diseño y desarrollo web',
+    sello: 'Certificación Sello de Calidad Empresarial – Compite Colombia',
   },
 };
 
@@ -246,7 +276,7 @@ export type Textos = typeof es;
 
 const en: Textos = {
   saltar: 'Skip to content',
-  menu: { servicios: 'Services', proyectos: 'Projects', nosotros: 'About us', contacto: 'Contact', pqrs: 'PQRS' },
+  menu: { servicios: 'Services', proyectos: 'Projects', nosotros: 'About us', contacto: 'Contact', pqrs: 'PQRSF' },
   abrirMenu: 'Open menu',
   cotizar: 'Request a quote',
   whatsapp: 'Message us on WhatsApp',
@@ -299,7 +329,28 @@ const en: Textos = {
     parrafos: (anio: number) => [
       `The company was legally incorporated on April 17, ${anio}, anticipating the growth the Urabá region would see in the years ahead. Seeing how few engineering firms operated in the area, we recognized the need for a company that could provide quality control for the engineering works being carried out by the municipalities of Urabá in Antioquia and Chocó.`,
       'We started out offering soil consulting and construction quality control through our concrete and pavement laboratory. Over the years we grew and expanded our services, and today we are a consulting, construction supervision and civil construction company.',
+      'We have our own facilities and qualified, responsible staff, which has earned us the recognition of our clients and led us to expand across the department of Antioquia and the rest of the country.',
     ],
+    misionTitulo: 'Mission',
+    mision:
+      'To be a leading company in the execution of civil works, consulting and construction supervision, and in the quality control of construction materials, consolidating ourselves as a provider of high-quality integrated services in engineering and geotechnics. We also seek to build an excellent relationship with our clients, becoming a reliable service provider.',
+    visionTitulo: 'Vision',
+    vision:
+      'We are a construction, consulting, construction supervision and civil engineering laboratory company whose purpose is to provide excellent service in civil construction, geotechnics and our soil, concrete and pavement laboratory for the physical and mechanical characterization of the materials used in construction. We also provide consulting and construction supervision to our clients during the study, design and execution stages of their projects.',
+    valoresAntetitulo: 'Core values',
+    valoresTitulo: 'What guides our work.',
+    valores: [
+      { titulo: 'Quality', texto: 'We carry out every project, study and test with technical rigor, in line with standards and with what we agreed with the client.' },
+      { titulo: 'Responsibility', texto: 'We meet our commitments on time, budget and scope, and we stand behind the results of our work.' },
+      { titulo: 'Honesty', texto: 'We act with transparency and integrity: we report results exactly as they are, without altering them.' },
+      { titulo: 'Client commitment', texto: 'We listen to our clients’ needs and build long-term relationships based on trust.' },
+      { titulo: 'Safety', texto: 'We protect the life and health of our staff, our clients and the community at every work site.' },
+      { titulo: 'Commitment to the region', texto: 'We contribute to the development of infrastructure in Urabá and in every territory where we work.' },
+    ],
+    selloAntetitulo: 'Certification',
+    selloTitulo: 'Business Quality Seal',
+    selloTexto: 'Ingesuelos Concalidad S.A.S. holds the Business Quality Seal certification (Certificación Sello de Calidad Empresarial) awarded by Compite Colombia.',
+    selloAlt: 'Compite Colombia Business Quality Seal certification',
     historiaAntetitulo: 'Our story',
     historiaTitulo: 'Growing with the region.',
     historia: (nombre: string) => [
@@ -309,14 +360,22 @@ const en: Textos = {
         texto: `${nombre} is legally incorporated in Apartadó, anticipating the growth of the Urabá region.`,
       },
       {
-        hito: 'Early years',
+        hito: 'First two years',
         titulo: 'Soils and quality control',
-        texto: 'We began providing soil consulting and construction quality control through our concrete and pavement laboratory.',
+        texto:
+          'From the Pueblo Nuevo neighborhood of Apartadó, we provided soil consulting and construction quality control through our concrete and pavement laboratory.',
+      },
+      {
+        hito: 'Own headquarters',
+        titulo: 'Chinita neighborhood, Apartadó',
+        texto:
+          'We moved into our own headquarters at Calle 101 No. 97-10, built to meet all legal requirements for a company of this kind.',
       },
       {
         hito: 'Today',
         titulo: 'Consulting, supervision and construction',
-        texto: 'We expanded our services and now operate as a consulting, construction supervision and civil construction company.',
+        texto:
+          'We expanded our services and now operate as a consulting, construction supervision and civil construction company, working across Antioquia and the rest of the country.',
       },
     ],
   },
@@ -343,7 +402,7 @@ const en: Textos = {
   pqrs: {
     descripcion: 'Submit your requests, complaints, claims, suggestions or compliments to Ingesuelos Concalidad S.A.S.',
     antetitulo: 'Customer care',
-    titulo: 'Requests, complaints, claims and suggestions.',
+    titulo: 'Requests, complaints, claims, suggestions and compliments.',
     plazo: 'Your submission will be logged and answered within a maximum of 5 business days.',
     codigo: 'Code',
     version: 'Version',
@@ -390,6 +449,7 @@ const en: Textos = {
     navegacion: 'Navigation',
     contacto: 'Contact',
     credito: 'Website design & development',
+    sello: 'Business Quality Seal certification – Compite Colombia',
   },
 };
 

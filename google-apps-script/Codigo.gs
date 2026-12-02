@@ -1,11 +1,11 @@
-// Recibe la encuesta de satisfacción (FO-GC-01) y las PQRS (FO-GC-02) de la web, las guarda
+// Recibe la encuesta de satisfacción (FO-GC-01) y las PQRSF (FO-GC-02) de la web, las guarda
 // en la Hoja y envía un aviso por correo. Se instala como proyecto de Apps Script en la cuenta de la empresa.
 // En Configuración del proyecto → Propiedades de la secuencia de comandos van:
 // TURNSTILE_SECRET (clave secreta, nunca en este archivo) y HOJA_ID (identificador de la Hoja,
 // necesario si el proyecto no se creó desde Extensiones → Apps Script de la propia Hoja).
 
 const HOJA = 'Respuestas';
-const HOJA_PQRS = 'PQRS';
+const HOJA_PQRS = 'PQRSF';
 const ZONA = 'America/Bogota';
 
 // Criterio para sugerir una acción correctiva o de mejora (num. 10.2). Lo define el SGC.
@@ -302,7 +302,7 @@ function guardarPqrs(p) {
     const propiedades = PropertiesService.getScriptProperties();
     const clave = 'PQRS_' + anio;
     const numero = Number(propiedades.getProperty(clave) || 0) + 1;
-    const radicado = `PQRS-${anio}-${String(numero).padStart(4, '0')}`;
+    const radicado = `PQRSF-${anio}-${String(numero).padStart(4, '0')}`;
     const fila = [
       radicado,
       Utilities.formatDate(ahora, ZONA, 'yyyy-MM-dd HH:mm'),

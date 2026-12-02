@@ -8,8 +8,9 @@ orden: 1
 alcance:
   - Estructura en concreto
   - Graderías
-portada: ./fotos/diamante-tribuna.jpg
+portada: ./fotos/diamante-estadio.jpg
 galeria:
+  - ./fotos/diamante-tribuna.jpg
   - ./fotos/diamante-campo.jpg
   - ./fotos/diamante-graderias-obra.jpg
   - ./fotos/diamante-interior.jpg

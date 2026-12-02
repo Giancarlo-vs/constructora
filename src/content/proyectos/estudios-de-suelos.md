@@ -17,6 +17,10 @@ galeria:
   - ./fotos/ensayo-cilindros.jpg
   - ./fotos/ensayo-hidrometro.jpg
   - ./fotos/ensayo-falla-cilindro.jpg
+  - ./fotos/ensayo-cbr.jpg
+  - ./fotos/ensayo-densidad-cono.jpg
+  - ./fotos/ensayo-asentamiento.jpg
+  - ./fotos/laboratorio-tamices.jpg
 en:
   titulo: "Soil studies and quality control"
   resumen: "Borings, test pits and laboratory testing for works in the region."

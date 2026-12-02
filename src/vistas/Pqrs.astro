@@ -174,7 +174,7 @@ const autorizacion = es.autoriza;
   const enviarPorWhatsApp = (d) => {
     const servicio = d.servicio === 'Otro' ? `Otro: ${d.servicioOtro.trim()}` : d.servicio;
     const lineas = [
-      `*PQRS (${documento.formato}, versión ${documento.version})*`,
+      `*PQRSF (${documento.formato}, versión ${documento.version})*`,
       `*Tipo:* ${d.tipo}`,
       `*Servicio:* ${servicio}`,
       '',

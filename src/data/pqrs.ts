@@ -1,4 +1,4 @@
-// Formato de peticiones, quejas, reclamos y sugerencias (FO-GC-02 del SGC).
+// Formato de peticiones, quejas, reclamos, sugerencias y felicitaciones – PQRSF (FO-GC-02 del SGC).
 // `valor` es lo que se guarda en la Hoja, siempre en español, y debe coincidir
 // con TIPOS_PQRS y SERVICIOS_PQRS en google-apps-script/Codigo.gs.
 

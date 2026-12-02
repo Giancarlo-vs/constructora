@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-export const LINEAS = ['Obras civiles', 'Consultoría y laboratorio', 'Tecnología'] as const;
+export const LINEAS = ['Obras civiles', 'Consultoría y laboratorio', 'Materiales de construcción', 'Tecnología'] as const;
 
 export const ICONOS = [
   'tierra',
@@ -14,6 +14,7 @@ export const ICONOS = [
   'perforacion',
   'laboratorio',
   'codigo',
+  'cantera',
 ] as const;
 export type IconoServicio = (typeof ICONOS)[number];
 
@@ -24,6 +25,7 @@ export const CATEGORIAS = [
   'Escenarios deportivos',
   'Urbanismo y redes',
   'Estudios y laboratorio',
+  'Materiales pétreos',
 ] as const;
 
 const servicios = defineCollection({
