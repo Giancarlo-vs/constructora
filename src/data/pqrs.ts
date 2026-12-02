@@ -2,6 +2,10 @@
 // `valor` es lo que se guarda en la Hoja, siempre en español, y debe coincidir
 // con TIPOS_PQRS y SERVICIOS_PQRS en google-apps-script/Codigo.gs.
 
+// Destino por WhatsApp de las PQRSF (gerencia/administración). Solo números, con indicativo 57.
+// Es distinto del WhatsApp comercial de empresa.ts.
+export const whatsappPqrsf = '573206940010';
+
 export const formatoPqrs = {
   codigo: 'FO-GC-02',
   version: '01',

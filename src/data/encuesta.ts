@@ -10,7 +10,7 @@ export const formato = {
 
 // URL de la aplicación web de Apps Script y clave pública de Cloudflare Turnstile.
 export const conexion = {
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbzhyJmsxlRzqaO-X38xArNLdPQIZJdAkCBtPM1zRUX8hIGNH8QRZ3vVTBApWoG8YkbKfA/exec',
   turnstile: '0x4AAAAAAF6cSrILXHbUq0dN',
 };
 

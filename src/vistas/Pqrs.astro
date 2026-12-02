@@ -4,7 +4,7 @@ import Encabezado from '../components/Encabezado.astro';
 import AvisoPrivacidad from '../components/AvisoPrivacidad.astro';
 import { empresa } from '../data/empresa';
 import { conexion } from '../data/encuesta';
-import { formatoPqrs, serviciosPqrs, tiposPqrs } from '../data/pqrs';
+import { formatoPqrs, serviciosPqrs, tiposPqrs, whatsappPqrsf } from '../data/pqrs';
 import { idiomaActual, textos } from '../i18n/ui';
 
 const idioma = idiomaActual(Astro.currentLocale);
@@ -143,6 +143,11 @@ const autorizacion = es.autoriza;
               <p class="mt-5 text-muted">{p.radicado}</p>
               <p id="radicado" class="mt-1 font-display text-3xl font-bold" />
               <p class="mt-5 text-muted">{p.graciasTexto}</p>
+              <div class="mt-8 border-t border-ink/10 pt-8">
+                <p class="font-semibold">{p.copiaTitulo}</p>
+                <p class="mt-2 text-sm text-muted">{p.copiaTexto}</p>
+                <a id="reabrir" target="_blank" rel="noopener" class="btn btn-primary mt-5">{p.copiaBoton}</a>
+              </div>
             </>
           ) : (
             <>
@@ -160,7 +165,7 @@ const autorizacion = es.autoriza;
 </Layout>
 
 {conectado && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
-<script is:inline define:vars={{ endpoint: conectado ? conexion.endpoint : '', whatsapp: empresa.whatsapp, documento, mensajes, etiquetas, autorizacion }}>
+<script is:inline define:vars={{ endpoint: conectado ? conexion.endpoint : '', whatsapp: whatsappPqrsf, documento, mensajes, etiquetas, autorizacion }}>
   const form = document.getElementById('pqrs');
   const estado = document.getElementById('estado');
   const boton = form.querySelector('button[type=submit]');
@@ -171,10 +176,11 @@ const autorizacion = es.autoriza;
     scrollTo(0, 0);
   };
 
-  const enviarPorWhatsApp = (d) => {
+  const enlaceWhatsApp = (d, radicado) => {
     const servicio = d.servicio === 'Otro' ? `Otro: ${d.servicioOtro.trim()}` : d.servicio;
     const lineas = [
       `*PQRSF (${documento.formato}, versión ${documento.version})*`,
+      radicado ? `*Radicado:* ${radicado}` : null,
       `*Tipo:* ${d.tipo}`,
       `*Servicio:* ${servicio}`,
       '',
@@ -186,8 +192,13 @@ const autorizacion = es.autoriza;
       '',
       `Solicitante: ${d.firma}`,
       `${autorizacion} Sí`,
-    ];
-    const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(lineas.join('\n'))}`;
+    ].filter((l) => l !== null);
+    return `https://wa.me/${whatsapp}?text=${encodeURIComponent(lineas.join('\n'))}`;
+  };
+
+  // Sin conexión con Google, WhatsApp es el único canal y se abre de inmediato.
+  const enviarPorWhatsApp = (d) => {
+    const url = enlaceWhatsApp(d);
     document.getElementById('reabrir').href = url;
     window.open(url, '_blank', 'noopener');
     mostrarFin();
@@ -224,6 +235,9 @@ const autorizacion = es.autoriza;
       const resultado = await respuesta.json();
       if (!resultado.ok) throw new Error(resultado.error);
       document.getElementById('radicado').textContent = resultado.radicado;
+      // La copia por WhatsApp la envía el solicitante con un botón: el navegador
+      // bloquea las ventanas que se abren después de esperar la respuesta.
+      document.getElementById('reabrir').href = enlaceWhatsApp(datos, resultado.radicado);
       mostrarFin();
     } catch {
       estado.textContent = mensajes.error;

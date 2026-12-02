@@ -58,6 +58,10 @@ const SERVICIOS_PQRS = [
   'Otro',
 ];
 const DIAS_RESPUESTA_PQRS = 5;
+// Correo corporativo que recibe cada PQRSF. Para cambiarlo sin tocar el código, crear la
+// propiedad del script CORREO_PQRSF (admite varias direcciones separadas por comas).
+const CORREO_PQRSF = 'facturacion@ingesuelosconcalidad.com';
+const CORREO_VALIDO = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
 
 const ENCABEZADOS_PQRS = [
   'Radicado',
@@ -106,7 +110,7 @@ function configurar() {
   hoja.setConditionalFormatRules([
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Sí').setBackground('#f8c9a0').setRanges([rango]).build(),
   ]);
-  Logger.log('Hoja lista. Avisos a: ' + Session.getEffectiveUser().getEmail());
+  Logger.log('Hoja lista. Encuestas a: ' + Session.getEffectiveUser().getEmail() + ' · PQRSF a: ' + destinoPqrs());
 }
 
 function prepararHoja(libro, nombre, encabezados) {
@@ -331,6 +335,10 @@ function guardarPqrs(p) {
   }
 }
 
+function destinoPqrs() {
+  return PropertiesService.getScriptProperties().getProperty('CORREO_PQRSF') || CORREO_PQRSF;
+}
+
 // Si el correo falla, la solicitud ya quedó radicada: no se informa error al cliente.
 function avisarPqrs(p) {
   try {
@@ -353,9 +361,13 @@ function avisarPqrs(p) {
       '',
       `Solicitante: ${p.firma}`,
       `Plazo de respuesta: ${DIAS_RESPUESTA_PQRS} días hábiles.`,
-      abrirLibro().getUrl(),
+      '',
+      `Registro completo (cuenta ${Session.getEffectiveUser().getEmail()}): ${abrirLibro().getUrl()}`,
     ].join('\n');
-    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), asunto, cuerpo);
+    // Con "Responder" se le escribe directamente al solicitante, si dejó su correo.
+    const opciones = { name: 'PQRSF – Página web' };
+    if (CORREO_VALIDO.test(p.correo)) opciones.replyTo = p.correo;
+    MailApp.sendEmail(destinoPqrs(), asunto, cuerpo, opciones);
   } catch (error) {
     console.error(error);
   }
@@ -364,7 +376,7 @@ function avisarPqrs(p) {
 // Texto fijo, sin nada de lo que escribió el solicitante, y máximo uno por dirección cada hora:
 // así el formulario no sirve para enviar mensajes a terceros. Si falla, la solicitud ya quedó radicada.
 function confirmarPqrs(p) {
-  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(p.correo)) return;
+  if (!CORREO_VALIDO.test(p.correo)) return;
   try {
     const cache = CacheService.getScriptCache();
     const clave = 'confirmacion:' + p.correo.toLowerCase();

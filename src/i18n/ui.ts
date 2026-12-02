@@ -18,7 +18,7 @@ const RUTAS = {
   proyectos: { es: 'proyectos', en: 'projects' },
   nosotros: { es: 'nosotros', en: 'about' },
   contacto: { es: 'contacto', en: 'contact' },
-  pqrs: { es: 'pqrs', en: 'pqrs' },
+  pqrs: { es: 'pqrsf', en: 'pqrsf' },
 } satisfies Record<string, Bilingue>;
 export type ClaveRuta = keyof typeof RUTAS;
 
@@ -256,6 +256,9 @@ const es = {
     graciasTitulo: '¡Gracias por ayudarnos a mejorar!',
     radicado: 'Su número de radicado es:',
     graciasTexto: 'Guárdelo para hacer seguimiento. Le responderemos en un plazo máximo de 5 días hábiles.',
+    copiaTitulo: 'Envíe también una copia por WhatsApp',
+    copiaTexto: 'Así nuestra administración la recibe de inmediato. Se abrirá WhatsApp con su solicitud lista; solo pulse Enviar.',
+    copiaBoton: 'Enviar copia por WhatsApp',
     noDisponible: 'El formulario no está disponible en este momento. Puede presentar su solicitud por estos medios:',
     pie: 'Documento propiedad de INGESUELOS. Su contenido es confidencial y está protegido por derechos de propiedad intelectual; se prohíbe su reproducción, copia o distribución total o parcial sin autorización escrita.',
   },
@@ -437,6 +440,9 @@ const en: Textos = {
     graciasTitulo: 'Thank you for helping us improve!',
     radicado: 'Your tracking number is:',
     graciasTexto: 'Keep it for follow-up. We will reply within a maximum of 5 business days.',
+    copiaTitulo: 'Also send a copy via WhatsApp',
+    copiaTexto: 'This way our management team receives it right away. WhatsApp will open with your submission ready; just tap Send.',
+    copiaBoton: 'Send a copy via WhatsApp',
     noDisponible: 'The form is not available right now. You can reach us through these channels:',
     pie: 'Document owned by INGESUELOS. Its content is confidential and protected by intellectual property rights; total or partial reproduction, copying or distribution without written authorization is prohibited.',
   },
