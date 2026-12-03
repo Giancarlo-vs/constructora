@@ -206,9 +206,11 @@ function verificarTurnstile(token) {
   }
 }
 
-// Un texto que empiece por = + - @ sería interpretado por la hoja como fórmula.
+// Un texto que empiece por = + - @ sería interpretado por la hoja como fórmula, y uno solo de
+// dígitos (versión "01", teléfono, NIT) se convertiría en número y perdería los ceros: ambos
+// se guardan como texto. Las calificaciones y el promedio llegan como números y no cambian.
 function seguro(valor) {
-  return typeof valor === 'string' && /^[=+\-@\t\r]/.test(valor) ? "'" + valor : valor;
+  return typeof valor === 'string' && /^([=+\-@\t\r]|\d+$)/.test(valor) ? "'" + valor : valor;
 }
 
 function guardar(c) {

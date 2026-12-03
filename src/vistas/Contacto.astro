@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Encabezado from '../components/Encabezado.astro';
 import { empresa, telefonoHref, whatsappUrl } from '../data/empresa';
-import { idiomaActual, servicioEn, textos } from '../i18n/ui';
+import { idiomaActual, ruta, servicioEn, textos } from '../i18n/ui';
 
 const idioma = idiomaActual(Astro.currentLocale);
 const t = textos[idioma];
@@ -72,6 +72,10 @@ const mensaje = {
         <button type="submit" class="btn btn-primary">{c.enviar}</button>
         {!empresa.formAction && <p class="text-xs text-muted">{c.aviso}</p>}
       </div>
+      <p class="text-xs text-muted sm:col-span-2">
+        {c.datos}
+        <a class="underline underline-offset-2 hover:text-clay" href={ruta(idioma, 'privacidad')}>{t.pie.privacidad}</a>.
+      </p>
     </form>
 
     <aside>

@@ -19,6 +19,7 @@ const RUTAS = {
   nosotros: { es: 'nosotros', en: 'about' },
   contacto: { es: 'contacto', en: 'contact' },
   pqrs: { es: 'pqrsf', en: 'pqrsf' },
+  privacidad: { es: 'politica-de-datos', en: 'privacy-policy' },
 } satisfies Record<string, Bilingue>;
 export type ClaveRuta = keyof typeof RUTAS;
 
@@ -212,6 +213,7 @@ const es = {
     placeholder: 'Tipo de obra o servicio, ubicación, cantidades…',
     enviar: 'Enviar solicitud',
     aviso: 'Se abrirá WhatsApp con su mensaje listo para enviar.',
+    datos: 'Al enviar, usted acepta que usemos sus datos para responder su solicitud, según nuestra',
     escribanos: 'Escríbanos',
     direccion: 'Dirección',
     pais: 'Colombia',
@@ -272,6 +274,7 @@ const es = {
     contacto: 'Contacto',
     credito: 'Diseño y desarrollo web',
     sello: 'Certificación Sello de Calidad Empresarial – Compite Colombia',
+    privacidad: 'Política de tratamiento de datos',
   },
 };
 
@@ -397,6 +400,7 @@ const en: Textos = {
     placeholder: 'Type of work or service, location, quantities…',
     enviar: 'Send request',
     aviso: 'WhatsApp will open with your message ready to send.',
+    datos: 'By sending, you agree that we use your data to answer your request, as described in our',
     escribanos: 'Message us',
     direccion: 'Address',
     pais: 'Colombia',
@@ -456,6 +460,7 @@ const en: Textos = {
     contacto: 'Contact',
     credito: 'Website design & development',
     sello: 'Business Quality Seal certification – Compite Colombia',
+    privacidad: 'Privacy policy',
   },
 };
 

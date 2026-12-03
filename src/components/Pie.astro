@@ -54,7 +54,10 @@ const anio = new Date().getFullYear();
 
   <div class="border-t border-claro/10">
     <div class="contenedor flex flex-col gap-2 py-6 text-xs sm:flex-row sm:justify-between">
-      <p>© {anio} {empresa.nombre} · NIT {empresa.nit}</p>
+      <p>
+        © {anio} {empresa.nombre} · NIT {empresa.nit} ·
+        <a class="underline decoration-claro/30 underline-offset-2 hover:text-claro" href={ruta(idioma, 'privacidad')}>{t.pie.privacidad}</a>
+      </p>
       <p>
         {t.pie.credito}:
         <a class="underline decoration-claro/30 underline-offset-2 hover:text-claro" href={`mailto:${disenador.email}`}>{disenador.email}</a>

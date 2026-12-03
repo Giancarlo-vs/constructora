@@ -2,7 +2,7 @@
 // Aviso de privacidad (Ley 1581 de 2012) de los formularios que recogen datos personales.
 import { empresa } from '../data/empresa';
 import { correoDatos } from '../data/encuesta';
-import { idiomaActual } from '../i18n/ui';
+import { idiomaActual, ruta } from '../i18n/ui';
 
 interface Props {
   finalidad: string;
@@ -17,6 +17,7 @@ const t = {
     finalidad: 'Finalidad',
     derechos: 'Sus derechos',
     detalle: 'puede conocer, actualizar, rectificar o suprimir sus datos y revocar esta autorización escribiendo al correo indicado.',
+    politica: 'Consulte nuestra Política de Tratamiento de Datos Personales',
   },
   en: {
     ver: 'View privacy notice',
@@ -25,6 +26,7 @@ const t = {
     finalidad: 'Purpose',
     derechos: 'Your rights',
     detalle: 'you may access, update, correct or delete your data and revoke this authorization by writing to the email above.',
+    politica: 'Read our Personal Data Processing Policy',
   },
 }[idioma];
 ---
@@ -37,5 +39,6 @@ const t = {
     </p>
     <p><strong>{t.finalidad}:</strong> {finalidad}</p>
     <p><strong>{t.derechos}:</strong> {t.detalle}</p>
+    <p><a class="underline underline-offset-2 hover:text-clay" href={ruta(idioma, 'privacidad')} target="_blank" rel="noopener">{t.politica}</a>.</p>
   </div>
 </details>

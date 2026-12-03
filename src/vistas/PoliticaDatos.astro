@@ -1,0 +1,257 @@
+---
+// Política de Tratamiento de Datos Personales (Ley 1581 de 2012 y Decreto 1074 de 2015).
+// La versión en español es la oficial; la inglesa es una traducción de cortesía.
+// Antes de publicar un cambio de fondo, debe aprobarlo la empresa.
+import Layout from '../layouts/Layout.astro';
+import Encabezado from '../components/Encabezado.astro';
+import { empresa } from '../data/empresa';
+import { correoDatos } from '../data/encuesta';
+import { idiomaActual } from '../i18n/ui';
+
+const idioma = idiomaActual(Astro.currentLocale);
+const fijo = empresa.telefonos[0].numero;
+const actualizacion = { es: 'diciembre de 2026', en: 'December 2026' }[idioma];
+
+type Seccion = { titulo: string; parrafos?: string[]; lista?: string[] };
+
+const contenido: Record<typeof idioma, { titulo: string; antetitulo: string; texto: string; descripcion: string; nota?: string; secciones: Seccion[] }> = {
+  es: {
+    antetitulo: 'Protección de datos personales',
+    titulo: 'Política de Tratamiento de Datos Personales',
+    texto: `Así recolectamos, usamos y protegemos sus datos personales en ${empresa.nombre}, conforme a la Ley 1581 de 2012.`,
+    descripcion: `Política de Tratamiento de Datos Personales de ${empresa.nombre} (Ley 1581 de 2012).`,
+    secciones: [
+      {
+        titulo: '1. Responsable del tratamiento',
+        lista: [
+          `Razón social: ${empresa.nombre}`,
+          `NIT: ${empresa.nit}`,
+          `Dirección: ${empresa.direccion}, ${empresa.ciudad}, Colombia`,
+          `Teléfono: ${fijo}`,
+          `Correo para asuntos de datos personales: ${correoDatos}`,
+        ],
+      },
+      {
+        titulo: '2. Marco legal',
+        parrafos: [
+          'Esta política se rige por el artículo 15 de la Constitución Política, la Ley 1581 de 2012, el Decreto 1074 de 2015 (que compila el Decreto 1377 de 2013) y las demás normas que los modifiquen o complementen.',
+        ],
+      },
+      {
+        titulo: '3. Datos que recolectamos',
+        parrafos: ['Recolectamos únicamente los datos que usted nos entrega de forma voluntaria a través de nuestros canales:'],
+        lista: [
+          'Solicitud de cotización: nombre, empresa, teléfono, correo y la información del proyecto.',
+          'Peticiones, quejas, reclamos, sugerencias y felicitaciones (PQRSF): nombre o razón social, NIT o cédula, teléfono, correo, dirección, municipio, proyecto relacionado y la descripción de la solicitud.',
+          'Encuesta de satisfacción: cliente, proyecto, teléfono o correo, nombre de quien responde y sus calificaciones y comentarios.',
+          'Proveedores: datos de identificación y contacto, y los resultados de su evaluación.',
+        ],
+      },
+      {
+        titulo: '4. Finalidades',
+        parrafos: ['Sus datos se usan solo para:'],
+        lista: [
+          'Responder solicitudes de cotización y prestar los servicios contratados.',
+          'Radicar, tramitar y responder las PQRSF dentro de los plazos establecidos.',
+          'Medir la satisfacción de los clientes y mejorar nuestros servicios.',
+          'Seleccionar, evaluar y hacer seguimiento a nuestros proveedores.',
+          'Conservar los registros del Sistema de Gestión de la Calidad (ISO 9001:2015) y cumplir obligaciones legales y contractuales.',
+        ],
+      },
+      {
+        titulo: '5. Datos sensibles y de menores de edad',
+        parrafos: [
+          'No solicitamos datos sensibles (como origen racial, salud, orientación política o religiosa) ni datos de menores de edad. Le pedimos no incluirlos en sus mensajes. Si los entrega, no está obligado a hacerlo y solo se usarán para atender su solicitud.',
+        ],
+      },
+      {
+        titulo: '6. Autorización',
+        parrafos: [
+          'Antes de recolectar sus datos le pedimos su autorización previa, expresa e informada, por ejemplo marcando la casilla de autorización de nuestros formularios. Conservamos prueba de esa autorización.',
+        ],
+      },
+      {
+        titulo: '7. Herramientas de terceros y transferencia internacional',
+        parrafos: [
+          'Para operar nuestros canales usamos proveedores tecnológicos que actúan como encargados del tratamiento, algunos con servidores fuera de Colombia. Al autorizar el tratamiento, usted acepta que sus datos se almacenen en estos servicios, que cuentan con medidas de seguridad reconocidas:',
+        ],
+        lista: [
+          'Google (Hojas de cálculo y correo): almacenamiento de las PQRSF, encuestas y evaluaciones, y envío de avisos y confirmaciones.',
+          'Cloudflare: alojamiento del sitio web, estadísticas anónimas de visitas (sin cookies) y verificación anti-robots de los formularios.',
+          'WhatsApp (Meta): solo cuando usted decide enviarnos un mensaje o una copia de su solicitud por ese medio.',
+          'Nuestro proveedor de correo corporativo, para recibir y responder sus mensajes.',
+        ],
+      },
+      {
+        titulo: '8. Sus derechos',
+        parrafos: ['Como titular de los datos usted puede, en cualquier momento y de forma gratuita:'],
+        lista: [
+          'Conocer, actualizar y rectificar sus datos personales.',
+          'Solicitar prueba de la autorización que nos otorgó.',
+          'Ser informado sobre el uso que hemos dado a sus datos.',
+          'Revocar la autorización o solicitar la supresión de sus datos, cuando no exista un deber legal o contractual de conservarlos.',
+          'Acceder gratuitamente a los datos que sean objeto de tratamiento.',
+          'Presentar quejas ante la Superintendencia de Industria y Comercio (SIC), después de haber agotado el trámite ante nosotros.',
+        ],
+      },
+      {
+        titulo: '9. Cómo ejercer sus derechos',
+        parrafos: [
+          `Escriba al correo ${correoDatos} o radique una solicitud en nuestra oficina, indicando su nombre, número de identificación, datos de contacto y lo que solicita.`,
+          'Consultas: se responden en un máximo de 10 días hábiles, prorrogables por 5 días hábiles más si es necesario, informándole el motivo.',
+          'Reclamos (corrección, actualización, supresión o revocatoria): se responden en un máximo de 15 días hábiles, prorrogables por 8 días hábiles más, informándole el motivo. Si el reclamo está incompleto, le pediremos completarlo dentro de los 5 días siguientes; si pasan 2 meses sin respuesta, se entenderá que desistió.',
+        ],
+      },
+      {
+        titulo: '10. Área responsable',
+        parrafos: [`La Administración de ${empresa.nombre} atiende las consultas y reclamos sobre datos personales.`],
+      },
+      {
+        titulo: '11. Seguridad y conservación',
+        parrafos: [
+          'Aplicamos medidas técnicas y administrativas para proteger sus datos contra pérdida, acceso no autorizado o uso indebido: acceso restringido a las personas autorizadas, conexiones cifradas (HTTPS) y verificación anti-robots en los formularios.',
+          'Conservamos sus datos mientras sean necesarios para las finalidades descritas y durante el tiempo que exijan la ley y el Sistema de Gestión de la Calidad. Después, se eliminan de forma segura.',
+        ],
+      },
+      {
+        titulo: '12. Vigencia',
+        parrafos: [
+          `Esta política rige desde su publicación. Cualquier cambio sustancial se publicará en esta página. Última actualización: ${actualizacion}.`,
+        ],
+      },
+    ],
+  },
+  en: {
+    antetitulo: 'Personal data protection',
+    titulo: 'Personal Data Processing Policy',
+    texto: `How ${empresa.nombre} collects, uses and protects your personal data, in accordance with Colombian Law 1581 of 2012.`,
+    descripcion: `Personal Data Processing Policy of ${empresa.nombre} (Colombian Law 1581 of 2012).`,
+    nota: 'This is a courtesy translation. The Spanish version is the official one and prevails.',
+    secciones: [
+      {
+        titulo: '1. Data controller',
+        lista: [
+          `Company name: ${empresa.nombre}`,
+          `Tax ID (NIT): ${empresa.nit}`,
+          `Address: ${empresa.direccion}, ${empresa.ciudad}, Colombia`,
+          `Phone: +57 ${fijo}`,
+          `Email for personal data matters: ${correoDatos}`,
+        ],
+      },
+      {
+        titulo: '2. Legal framework',
+        parrafos: [
+          'This policy is governed by Article 15 of the Colombian Constitution, Law 1581 of 2012, Decree 1074 of 2015 (which compiles Decree 1377 of 2013) and any rules that amend or supplement them.',
+        ],
+      },
+      {
+        titulo: '3. Data we collect',
+        parrafos: ['We only collect the data you voluntarily provide through our channels:'],
+        lista: [
+          'Quote requests: name, company, phone, email and project information.',
+          'Requests, complaints, claims, suggestions and compliments (PQRSF): name or company name, tax ID or ID number, phone, email, address, city, related project and the description of your submission.',
+          'Satisfaction survey: client, project, phone or email, name of the respondent and their ratings and comments.',
+          'Suppliers: identification and contact details, and the results of their evaluation.',
+        ],
+      },
+      {
+        titulo: '4. Purposes',
+        parrafos: ['Your data is used only to:'],
+        lista: [
+          'Respond to quote requests and provide the contracted services.',
+          'Log, process and answer PQRSF submissions within the established deadlines.',
+          'Measure client satisfaction and improve our services.',
+          'Select, evaluate and monitor our suppliers.',
+          'Keep the records of our Quality Management System (ISO 9001:2015) and comply with legal and contractual obligations.',
+        ],
+      },
+      {
+        titulo: '5. Sensitive data and data of minors',
+        parrafos: [
+          'We do not request sensitive data (such as racial origin, health, political or religious views) or data of minors. Please do not include them in your messages. If you provide them, you are not required to do so and they will only be used to handle your request.',
+        ],
+      },
+      {
+        titulo: '6. Authorization',
+        parrafos: [
+          'Before collecting your data we ask for your prior, express and informed authorization, for example by ticking the authorization box on our forms. We keep proof of that authorization.',
+        ],
+      },
+      {
+        titulo: '7. Third-party tools and international transfer',
+        parrafos: [
+          'To operate our channels we use technology providers that act as data processors, some with servers outside Colombia. By authorizing the processing, you accept that your data is stored in these services, which have recognized security measures:',
+        ],
+        lista: [
+          'Google (Sheets and email): storage of PQRSF submissions, surveys and evaluations, and sending notices and confirmations.',
+          'Cloudflare: website hosting, anonymous visit statistics (no cookies) and anti-bot verification on forms.',
+          'WhatsApp (Meta): only when you choose to send us a message or a copy of your submission through it.',
+          'Our corporate email provider, to receive and answer your messages.',
+        ],
+      },
+      {
+        titulo: '8. Your rights',
+        parrafos: ['As the data subject you may, at any time and free of charge:'],
+        lista: [
+          'Access, update and correct your personal data.',
+          'Request proof of the authorization you gave us.',
+          'Be informed about how we have used your data.',
+          'Revoke your authorization or request the deletion of your data, unless there is a legal or contractual duty to keep it.',
+          'Access the data being processed free of charge.',
+          'File complaints with the Superintendence of Industry and Commerce (SIC), after completing the process with us.',
+        ],
+      },
+      {
+        titulo: '9. How to exercise your rights',
+        parrafos: [
+          `Write to ${correoDatos} or submit a request at our office, stating your name, ID number, contact details and what you are requesting.`,
+          'Inquiries: answered within a maximum of 10 business days, extendable by 5 more business days if necessary, in which case we will tell you why.',
+          'Claims (correction, update, deletion or revocation): answered within a maximum of 15 business days, extendable by 8 more business days, in which case we will tell you why. If a claim is incomplete, we will ask you to complete it within 5 days; if 2 months pass without a reply, it will be considered withdrawn.',
+        ],
+      },
+      {
+        titulo: '10. Responsible department',
+        parrafos: [`The Management of ${empresa.nombre} handles inquiries and claims about personal data.`],
+      },
+      {
+        titulo: '11. Security and retention',
+        parrafos: [
+          'We apply technical and administrative measures to protect your data against loss, unauthorized access or misuse: access restricted to authorized people, encrypted connections (HTTPS) and anti-bot verification on forms.',
+          'We keep your data for as long as needed for the purposes described and for the time required by law and by our Quality Management System. After that, it is securely deleted.',
+        ],
+      },
+      {
+        titulo: '12. Effective date',
+        parrafos: [`This policy is effective from its publication. Any substantial change will be published on this page. Last updated: ${actualizacion}.`],
+      },
+    ],
+  },
+};
+
+const c = contenido[idioma];
+---
+
+<Layout titulo={c.titulo} descripcion={c.descripcion}>
+  <Encabezado antetitulo={c.antetitulo} titulo={c.titulo} texto={c.texto} />
+
+  <section class="contenedor pb-24">
+    <div class="prose prose-stone max-w-3xl dark:prose-invert">
+      {c.nota && <p class="italic">{c.nota}</p>}
+      {
+        c.secciones.map((s) => (
+          <>
+            <h2>{s.titulo}</h2>
+            {s.parrafos?.map((p) => <p>{p}</p>)}
+            {s.lista && (
+              <ul>
+                {s.lista.map((l) => (
+                  <li>{l}</li>
+                ))}
+              </ul>
+            )}
+          </>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
