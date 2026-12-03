@@ -60,7 +60,7 @@ const SERVICIOS_PQRS = [
 const DIAS_RESPUESTA_PQRS = 5;
 // Correo corporativo que recibe cada PQRSF. Para cambiarlo sin tocar el código, crear la
 // propiedad del script CORREO_PQRSF (admite varias direcciones separadas por comas).
-const CORREO_PQRSF = 'facturacion@ingesuelosconcalidad.com';
+const CORREO_PQRSF = 'administracion@ingesuelosconcalidad.com';
 const CORREO_VALIDO = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
 
 const ENCABEZADOS_PQRS = [

@@ -14,7 +14,7 @@ export const conexion = {
   turnstile: '0x4AAAAAAF6cSrILXHbUq0dN',
 };
 
-export const correoDatos = 'ingesuelosconcalidad@gmail.com';
+export const correoDatos = 'administracion@ingesuelosconcalidad.com';
 
 export const escala = [
   { valor: '1', texto: 'Muy malo' },
