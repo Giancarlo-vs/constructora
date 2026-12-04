@@ -9,7 +9,7 @@ import { correoDatos } from '../data/encuesta';
 import { idiomaActual } from '../i18n/ui';
 
 const idioma = idiomaActual(Astro.currentLocale);
-const fijo = empresa.telefonos[0].numero;
+const telefono = empresa.telefonos[0].numero;
 const actualizacion = { es: 'diciembre de 2026', en: 'December 2026' }[idioma];
 
 type Seccion = { titulo: string; parrafos?: string[]; lista?: string[] };
@@ -27,7 +27,7 @@ const contenido: Record<typeof idioma, { titulo: string; antetitulo: string; tex
           `Razón social: ${empresa.nombre}`,
           `NIT: ${empresa.nit}`,
           `Dirección: ${empresa.direccion}, ${empresa.ciudad}, Colombia`,
-          `Teléfono: ${fijo}`,
+          `Teléfono: ${telefono}`,
           `Correo para asuntos de datos personales: ${correoDatos}`,
         ],
       },
@@ -76,10 +76,10 @@ const contenido: Record<typeof idioma, { titulo: string; antetitulo: string; tex
           'Para operar nuestros canales usamos proveedores tecnológicos que actúan como encargados del tratamiento, algunos con servidores fuera de Colombia. Al autorizar el tratamiento, usted acepta que sus datos se almacenen en estos servicios, que cuentan con medidas de seguridad reconocidas:',
         ],
         lista: [
-          'Google (Hojas de cálculo y correo): almacenamiento de las PQRSF, encuestas y evaluaciones, y envío de avisos y confirmaciones.',
+          'Google (Hojas de cálculo y correo): almacenamiento de las solicitudes de cotización, PQRSF, encuestas y evaluaciones, y envío de avisos y confirmaciones.',
           'Cloudflare: alojamiento del sitio web, estadísticas anónimas de visitas (sin cookies) y verificación anti-robots de los formularios.',
           'WhatsApp (Meta): solo cuando usted decide enviarnos un mensaje o una copia de su solicitud por ese medio.',
-          'Nuestro proveedor de correo corporativo, para recibir y responder sus mensajes.',
+          'Nuestro proveedor de correo corporativo y el correo de la gerencia (Yahoo), para recibir y responder sus solicitudes.',
         ],
       },
       {
@@ -134,7 +134,7 @@ const contenido: Record<typeof idioma, { titulo: string; antetitulo: string; tex
           `Company name: ${empresa.nombre}`,
           `Tax ID (NIT): ${empresa.nit}`,
           `Address: ${empresa.direccion}, ${empresa.ciudad}, Colombia`,
-          `Phone: +57 ${fijo}`,
+          `Phone: +57 ${telefono}`,
           `Email for personal data matters: ${correoDatos}`,
         ],
       },
@@ -183,10 +183,10 @@ const contenido: Record<typeof idioma, { titulo: string; antetitulo: string; tex
           'To operate our channels we use technology providers that act as data processors, some with servers outside Colombia. By authorizing the processing, you accept that your data is stored in these services, which have recognized security measures:',
         ],
         lista: [
-          'Google (Sheets and email): storage of PQRSF submissions, surveys and evaluations, and sending notices and confirmations.',
+          'Google (Sheets and email): storage of quote requests, PQRSF submissions, surveys and evaluations, and sending notices and confirmations.',
           'Cloudflare: website hosting, anonymous visit statistics (no cookies) and anti-bot verification on forms.',
           'WhatsApp (Meta): only when you choose to send us a message or a copy of your submission through it.',
-          'Our corporate email provider, to receive and answer your messages.',
+          'Our corporate email provider and our management’s email (Yahoo), to receive and answer your requests.',
         ],
       },
       {

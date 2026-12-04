@@ -46,6 +46,7 @@ const anio = new Date().getFullYear();
           ))
         }
         <li><a class="hover:text-claro" href={whatsappUrl(t.whatsappMensaje)} target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a class="hover:text-claro break-all" href={`mailto:${empresa.emailAdministracion}`}>{empresa.emailAdministracion}</a></li>
         <li><a class="hover:text-claro break-all" href={`mailto:${empresa.email}`}>{empresa.email}</a></li>
         <li>{empresa.direccion}, {empresa.ciudad}</li>
       </ul>

@@ -192,9 +192,9 @@ const es = {
       },
       {
         hito: 'Hoy',
-        titulo: 'Consultoría, interventoría y construcción',
+        titulo: 'Consultoría, interventoría, construcción y materiales',
         texto:
-          'Ampliamos nuestros servicios y hoy nos desempeñamos como empresa de consultoría, interventoría y construcción de obras civiles, con presencia en Antioquia y el resto del país.',
+          'Ampliamos nuestros servicios y hoy nos desempeñamos como empresa de consultoría, interventoría, construcción de obras civiles y suministro de materiales pétreos, con presencia en Antioquia y el resto del país.',
       },
     ],
   },
@@ -219,6 +219,15 @@ const es = {
     pais: 'Colombia',
     // Encabezados del mensaje de WhatsApp
     wa: { proyecto: 'Proyecto' },
+    avisoCorreo: 'Su solicitud llegará a nuestro equipo comercial por correo.',
+    esperar: 'Espere un momento a que termine la verificación de seguridad.',
+    enviando: 'Enviando…',
+    error: 'No pudimos enviar su solicitud. Revise su conexión e inténtelo de nuevo.',
+    graciasTitulo: '¡Gracias! Recibimos su solicitud.',
+    graciasTexto: 'Nuestro equipo comercial le responderá a la mayor brevedad por correo o por teléfono.',
+    copiaTitulo: '¿Prefiere hablar por WhatsApp?',
+    copiaTexto: 'Envíenos también su solicitud por WhatsApp. Se abrirá con el mensaje listo; solo pulse Enviar.',
+    copiaBoton: 'Enviar por WhatsApp',
   },
   pqrs: {
     descripcion: 'Presente sus peticiones, quejas, reclamos, sugerencias o felicitaciones a Ingesuelos Concalidad S.A.S.',
@@ -267,7 +276,7 @@ const es = {
   cta: {
     antetitulo: '¿Tiene un proyecto en mente?',
     titulo: 'Hagamos realidad su próxima obra.',
-    texto: 'Cuéntenos sobre su proyecto: construcción, interventoría, estudios de suelos o ensayos de laboratorio.',
+    texto: 'Cuéntenos sobre su proyecto: construcción, interventoría, estudios de suelos, ensayos de laboratorio o suministro de materiales pétreos.',
   },
   pie: {
     navegacion: 'Navegación',
@@ -379,9 +388,9 @@ const en: Textos = {
       },
       {
         hito: 'Today',
-        titulo: 'Consulting, supervision and construction',
+        titulo: 'Consulting, supervision, construction and materials',
         texto:
-          'We expanded our services and now operate as a consulting, construction supervision and civil construction company, working across Antioquia and the rest of the country.',
+          'We expanded our services and now operate as a consulting, construction supervision, civil construction and aggregate supply company, working across Antioquia and the rest of the country.',
       },
     ],
   },
@@ -405,6 +414,15 @@ const en: Textos = {
     direccion: 'Address',
     pais: 'Colombia',
     wa: { proyecto: 'Project' },
+    avisoCorreo: 'Your request will reach our sales team by email.',
+    esperar: 'Please wait a moment for the security check to finish.',
+    enviando: 'Sending…',
+    error: 'We could not send your request. Please check your connection and try again.',
+    graciasTitulo: 'Thank you! We received your request.',
+    graciasTexto: 'Our sales team will get back to you as soon as possible by email or phone.',
+    copiaTitulo: 'Prefer WhatsApp?',
+    copiaTexto: 'You can also send us your request via WhatsApp. It will open with the message ready; just tap Send.',
+    copiaBoton: 'Send via WhatsApp',
   },
   pqrs: {
     descripcion: 'Submit your requests, complaints, claims, suggestions or compliments to Ingesuelos Concalidad S.A.S.',
@@ -453,7 +471,7 @@ const en: Textos = {
   cta: {
     antetitulo: 'Have a project in mind?',
     titulo: 'Let’s build your next project.',
-    texto: 'Tell us about your project: construction, supervision, soil studies or laboratory testing.',
+    texto: 'Tell us about your project: construction, supervision, soil studies, laboratory testing or supply of aggregates.',
   },
   pie: {
     navegacion: 'Navigation',

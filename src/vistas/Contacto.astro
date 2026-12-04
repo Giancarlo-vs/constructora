@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Encabezado from '../components/Encabezado.astro';
 import { empresa, telefonoHref, whatsappUrl } from '../data/empresa';
+import { conexion } from '../data/encuesta';
 import { idiomaActual, ruta, servicioEn, textos } from '../i18n/ui';
 
 const idioma = idiomaActual(Astro.currentLocale);
@@ -12,6 +13,11 @@ const servicios = (await getCollection('servicios'))
   .sort((a, b) => a.data.orden - b.data.orden)
   .map((s) => servicioEn(s, idioma).titulo);
 
+// Clave de pruebas de Cloudflare para el servidor de desarrollo.
+const claveTurnstile = import.meta.env.DEV ? '1x00000000000000000000AA' : conexion.turnstile;
+// Con conexión a Google, la solicitud llega por correo y queda en la Hoja; sin ella, va por WhatsApp.
+const conectado = Boolean(conexion.endpoint && conexion.turnstile);
+
 const datos = [
   ...empresa.telefonos.map((tel) => ({
     etiqueta: `${c.telefono} ${tel.etiqueta[idioma].toLowerCase()}`,
@@ -19,64 +25,80 @@ const datos = [
     href: telefonoHref(tel.numero),
   })),
   { etiqueta: 'WhatsApp', valor: c.escribanos, href: whatsappUrl(t.whatsappMensaje) },
+  { etiqueta: c.correo, valor: empresa.emailAdministracion, href: `mailto:${empresa.emailAdministracion}` },
   { etiqueta: c.correo, valor: empresa.email, href: `mailto:${empresa.email}` },
   { etiqueta: c.direccion, valor: `${empresa.direccion}, ${empresa.ciudad}, ${c.pais}` },
 ];
 
-// Textos del mensaje de WhatsApp que arma el formulario.
+// Textos del mensaje de WhatsApp (siempre en el idioma de la página).
 const mensaje = {
   numero: empresa.whatsapp,
   saludo: t.whatsappMensaje,
   etiquetas: { nombre: c.nombre, empresa: c.empresa, telefono: c.telefono, correo: c.correo, servicio: c.servicio, mensaje: c.wa.proyecto },
 };
+const textosEnvio = { esperar: c.esperar, enviando: c.enviando, error: c.error };
 ---
 
 <Layout titulo={t.menu.contacto} descripcion={c.descripcion(empresa.nombre)}>
   <Encabezado antetitulo={t.menu.contacto} titulo={c.titulo} texto={c.texto} />
 
   <section class="contenedor grid gap-12 pb-24 lg:grid-cols-[1fr_22rem]">
-    <form
-      id="formulario"
-      action={empresa.formAction || undefined}
-      method="post"
-      class="grid gap-5 rounded-3xl bg-sand/60 p-6 sm:grid-cols-2 sm:p-10"
-    >
-      <label class="campo">
-        <span>{c.nombre}</span>
-        <input name="nombre" required autocomplete="name" />
-      </label>
-      <label class="campo">
-        <span>{c.empresa} <em>{c.opcional}</em></span>
-        <input name="empresa" autocomplete="organization" />
-      </label>
-      <label class="campo">
-        <span>{c.telefono}</span>
-        <input name="telefono" type="tel" required autocomplete="tel" />
-      </label>
-      <label class="campo">
-        <span>{c.correo}</span>
-        <input name="correo" type="email" autocomplete="email" />
-      </label>
-      <label class="campo sm:col-span-2">
-        <span>{c.servicio}</span>
-        <select name="servicio">
-          {servicios.map((s) => <option>{s}</option>)}
-          <option>{c.otro}</option>
-        </select>
-      </label>
-      <label class="campo sm:col-span-2">
-        <span>{c.mensaje}</span>
-        <textarea name="mensaje" rows="5" required placeholder={c.placeholder}></textarea>
-      </label>
-      <div class="flex flex-wrap items-center gap-4 sm:col-span-2">
-        <button type="submit" class="btn btn-primary">{c.enviar}</button>
-        {!empresa.formAction && <p class="text-xs text-muted">{c.aviso}</p>}
+    <div>
+      <form id="formulario" class="grid gap-5 rounded-3xl bg-sand/60 p-6 sm:grid-cols-2 sm:p-10">
+        <label class="campo">
+          <span>{c.nombre}</span>
+          <input name="nombre" required maxlength="150" autocomplete="name" />
+        </label>
+        <label class="campo">
+          <span>{c.empresa} <em>{c.opcional}</em></span>
+          <input name="empresa" maxlength="150" autocomplete="organization" />
+        </label>
+        <label class="campo">
+          <span>{c.telefono}</span>
+          <input name="telefono" type="tel" required maxlength="40" autocomplete="tel" />
+        </label>
+        <label class="campo">
+          <span>{c.correo} <em>{c.opcional}</em></span>
+          <input name="correo" type="email" maxlength="150" autocomplete="email" />
+        </label>
+        <label class="campo sm:col-span-2">
+          <span>{c.servicio}</span>
+          <select name="servicio">
+            {servicios.map((s) => <option>{s}</option>)}
+            <option>{c.otro}</option>
+          </select>
+        </label>
+        <label class="campo sm:col-span-2">
+          <span>{c.mensaje}</span>
+          <textarea name="mensaje" rows="5" required maxlength="3000" placeholder={c.placeholder}></textarea>
+        </label>
+
+        <!-- Trampa para robots: las personas no ven este campo. -->
+        <input type="text" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px]" />
+
+        {conectado && <div class="cf-turnstile sm:col-span-2" data-sitekey={claveTurnstile} data-language={idioma}></div>}
+
+        <div class="flex flex-wrap items-center gap-4 sm:col-span-2">
+          <button type="submit" class="btn btn-primary">{c.enviar}</button>
+          <p class="text-xs text-muted">{conectado ? c.avisoCorreo : c.aviso}</p>
+        </div>
+        <p id="estado" role="status" class="text-sm font-medium text-clay sm:col-span-2 empty:hidden"></p>
+        <p class="text-xs text-muted sm:col-span-2">
+          {c.datos}{' '}
+          <a class="underline underline-offset-2 hover:text-clay" href={ruta(idioma, 'privacidad')}>{t.pie.privacidad}</a>.
+        </p>
+      </form>
+
+      <div id="gracias" hidden class="rounded-3xl bg-sand/60 p-8 text-center sm:p-12">
+        <h2 class="text-3xl font-bold text-clay">{c.graciasTitulo}</h2>
+        <p class="mt-4 text-muted">{c.graciasTexto}</p>
+        <div class="mt-8 border-t border-ink/10 pt-8">
+          <p class="font-semibold">{c.copiaTitulo}</p>
+          <p class="mt-2 text-sm text-muted">{c.copiaTexto}</p>
+          <a id="whatsapp" target="_blank" rel="noopener" class="btn btn-primary mt-5">{c.copiaBoton}</a>
+        </div>
       </div>
-      <p class="text-xs text-muted sm:col-span-2">
-        {c.datos}
-        <a class="underline underline-offset-2 hover:text-clay" href={ruta(idioma, 'privacidad')}>{t.pie.privacidad}</a>.
-      </p>
-    </form>
+    </div>
 
     <aside>
       <dl class="divide-y divide-ink/10">
@@ -101,20 +123,58 @@ const mensaje = {
   </section>
 </Layout>
 
-{
-  !empresa.formAction && (
-    <script is:inline define:vars={{ mensaje }}>
-      document.getElementById('formulario').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const d = new FormData(e.target);
-        const lineas = [
-          mensaje.saludo,
-          ...Object.entries(mensaje.etiquetas)
-            .filter(([campo]) => d.get(campo))
-            .map(([campo, etiqueta]) => `${etiqueta}: ${d.get(campo)}`),
-        ];
-        window.open(`https://wa.me/${mensaje.numero}?text=${encodeURIComponent(lineas.join('\n'))}`, '_blank', 'noopener');
+{conectado && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
+<script is:inline define:vars={{ mensaje, endpoint: conectado ? conexion.endpoint : '', idioma, textosEnvio }}>
+  const form = document.getElementById('formulario');
+  const estado = document.getElementById('estado');
+  const boton = form.querySelector('button[type=submit]');
+
+  const enlaceWhatsApp = (d) => {
+    const lineas = [
+      mensaje.saludo,
+      ...Object.entries(mensaje.etiquetas)
+        .filter(([campo]) => d[campo])
+        .map(([campo, etiqueta]) => `${etiqueta}: ${d[campo]}`),
+    ];
+    return `https://wa.me/${mensaje.numero}?text=${encodeURIComponent(lineas.join('\n'))}`;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const datos = Object.fromEntries(new FormData(form));
+
+    // Sin conexión con Google, la solicitud se envía por WhatsApp.
+    if (!endpoint) {
+      window.open(enlaceWhatsApp(datos), '_blank', 'noopener');
+      return;
+    }
+
+    const turnstile = datos['cf-turnstile-response'];
+    if (!turnstile) {
+      estado.textContent = textosEnvio.esperar;
+      return;
+    }
+    delete datos['cf-turnstile-response'];
+
+    boton.disabled = true;
+    estado.textContent = textosEnvio.enviando;
+    try {
+      // text/plain evita la consulta previa CORS, que Apps Script no responde.
+      const respuesta = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...datos, turnstile, idioma, registro: 'cotizacion' }),
       });
-    </script>
-  )
-}
+      const resultado = await respuesta.json();
+      if (!resultado.ok) throw new Error(resultado.error);
+      document.getElementById('whatsapp').href = enlaceWhatsApp(datos);
+      form.hidden = true;
+      document.getElementById('gracias').hidden = false;
+      document.getElementById('gracias').scrollIntoView({ block: 'center' });
+    } catch {
+      estado.textContent = textosEnvio.error;
+      boton.disabled = false;
+      window.turnstile?.reset();
+    }
+  });
+</script>

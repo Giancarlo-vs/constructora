@@ -94,3 +94,104 @@ function crearFormularioProveedores() {
   Logger.log('Enlace de edición (solo la empresa): ' + form.getEditUrl());
   Logger.log('Hoja de respuestas: ' + hoja.getUrl());
 }
+
+// ---------------------------------------------------------------- Cálculo automático (diciembre 2026)
+// Ejecutar UNA vez en el mismo proyecto: quita del formulario las preguntas de cálculo manual
+// y crea en la hoja de respuestas la pestaña «Resultados (automático)», con fórmulas visibles que
+// calculan puntaje, porcentaje y resultado de cada evaluación. Se puede volver a ejecutar sin riesgo.
+
+const ID_FORMULARIO_PROVEEDORES = '1jnYYHuiQXYwTJufIQI0s_atnk6XvmOfnv7299-DTq3Q';
+const HOJA_RESULTADOS = 'Resultados (automático)';
+const PREGUNTAS_MANUALES = ['Resultado', 'Puntaje obtenido', 'Porcentaje de cumplimiento'];
+const INTERPRETACION =
+  'Interpretación de la evaluación: Satisfactorio de 90 % a 100 % · Requiere seguimiento de 70 % a 89 % · Insatisfactorio menos de 70 %. ' +
+  'El puntaje (5 por criterio aplicable, sin contar N/A), el porcentaje y el resultado se calculan automáticamente.';
+
+function automatizarCalculo() {
+  const form = FormApp.openById(ID_FORMULARIO_PROVEEDORES);
+
+  // 1. Formulario: quitar las preguntas que ahora se calculan solas.
+  for (const item of form.getItems()) {
+    const titulo = item.getTitle().trim();
+    if (PREGUNTAS_MANUALES.includes(titulo)) {
+      form.deleteItem(item);
+      Logger.log('Pregunta eliminada: ' + titulo);
+    } else if (titulo.startsWith('4. RESULTADO')) {
+      item.setHelpText('El puntaje obtenido, el porcentaje de cumplimiento y el resultado se calculan automáticamente en la hoja de respuestas.');
+    }
+  }
+  form.setDescription(form.getDescription().replace(/Interpretación de la evaluación:[^]*$/, INTERPRETACION));
+
+  // 2. Hoja: ubicar las columnas de respuestas por su encabezado.
+  const libro = SpreadsheetApp.openById(form.getDestinationId());
+  const respuestas = libro.getSheets().find((h) => h.getFormUrl());
+  if (!respuestas) throw new Error('No se encontró la pestaña de respuestas del formulario.');
+  const encabezados = respuestas.getRange(1, 1, 1, respuestas.getLastColumn()).getValues()[0].map((e) => String(e).trim());
+  const columna = (inicio) => {
+    // La primera columna siempre es la marca temporal de Google Forms, sin importar el idioma.
+    const i = inicio === 'Marca temporal' ? 0 : encabezados.findIndex((e) => e.startsWith(inicio));
+    if (i < 0) throw new Error('No se encontró la columna «' + inicio + '» en las respuestas.');
+    return "'" + respuestas.getName().replace(/'/g, "''") + "'!" + letra(i + 1) + '2:' + letra(i + 1);
+  };
+  const fuente = {
+    fecha: columna('Marca temporal'),
+    proveedor: columna('Nombre del proveedor'),
+    nit: columna('NIT'),
+    producto: columna('Producto o servicio'),
+    evaluado: columna('Fecha de evaluación'),
+    evaluador: columna('Evaluado por'),
+    calidad: columna('Calidad'),
+    cantidad: columna('Cantidad'),
+    oportunidad: columna('Oportunidad'),
+    documentos: columna('Documentos'),
+  };
+
+  // 3. Pestaña de resultados: una fórmula por columna (fila 2) que se extiende sola a cada evaluación nueva.
+  const hoja = libro.getSheetByName(HOJA_RESULTADOS) || libro.insertSheet(HOJA_RESULTADOS);
+  hoja.clear();
+  const titulos = [
+    'Recibido', 'Proveedor', 'NIT', 'Producto o servicio', 'Fecha de evaluación', 'Evaluado por',
+    'Calidad', 'Cantidad', 'Oportunidad', 'Documentos',
+    'Puntaje obtenido', 'Puntaje máximo', 'Cumplimiento (%)', 'Resultado', 'Cálculo (demostración)',
+  ];
+  hoja.getRange(1, 1, 1, titulos.length).setValues([titulos]).setFontWeight('bold').setBackground('#0e3440').setFontColor('#ffffff').setWrap(true);
+  hoja.setFrozenRows(1);
+
+  const hay = 'LEN(A2:A)=0';
+  const copia = (rango) => `=ARRAYFORMULA(IF(LEN(${fuente.fecha})=0,,${rango}))`;
+  const valor = (col) => `IFERROR(VALUE(${col}2:${col}&""),0)`;
+  const aplica = (col) => `ISNUMBER(VALUE(${col}2:${col}&""))`;
+  const formulas = [
+    copia(fuente.fecha), copia(fuente.proveedor), copia(fuente.nit), copia(fuente.producto), copia(fuente.evaluado), copia(fuente.evaluador),
+    copia(fuente.calidad), copia(fuente.cantidad), copia(fuente.oportunidad), copia(fuente.documentos),
+    // K: puntaje obtenido = suma de las calificaciones numéricas (N/A cuenta 0).
+    `=ARRAYFORMULA(IF(${hay},,${['G', 'H', 'I', 'J'].map(valor).join('+')}))`,
+    // L: puntaje máximo = 5 por cada criterio que sí aplica.
+    `=ARRAYFORMULA(IF(${hay},,5*(${['G', 'H', 'I', 'J'].map(aplica).join('+')})))`,
+    // M: cumplimiento = puntaje obtenido / puntaje máximo × 100.
+    `=ARRAYFORMULA(IF(${hay},,IF(L2:L=0,,ROUND(K2:K/L2:L*100,1))))`,
+    // N: resultado según la tabla del formato.
+    `=ARRAYFORMULA(IF(${hay},,IF(L2:L=0,"Sin criterios aplicables",IF(M2:M>=90,"Satisfactorio",IF(M2:M>=70,"Requiere seguimiento","Insatisfactorio")))))`,
+    // O: el cálculo escrito con sus valores, para demostrar el resultado.
+    `=ARRAYFORMULA(IF(${hay},,"("&G2:G&" + "&H2:H&" + "&I2:I&" + "&J2:J&") = "&K2:K&" de "&L2:L&" posibles → "&K2:K&" ÷ "&L2:L&" × 100 = "&M2:M&" %"))`,
+  ];
+  formulas.forEach((f, i) => hoja.getRange(2, i + 1).setFormula(f));
+
+  const filas = hoja.getMaxRows() - 1;
+  hoja.getRange(2, 1, filas, 1).setNumberFormat('yyyy-mm-dd hh:mm');
+  hoja.getRange(2, 5, filas, 1).setNumberFormat('yyyy-mm-dd');
+  const resultado = hoja.getRange(2, 14, filas, 1);
+  hoja.setConditionalFormatRules([
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Satisfactorio').setBackground('#d9ead3').setRanges([resultado]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Requiere seguimiento').setBackground('#fce8b2').setRanges([resultado]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Insatisfactorio').setBackground('#f4c7c3').setRanges([resultado]).build(),
+  ]);
+  hoja.setColumnWidth(15, 420);
+  Logger.log('Listo. Resultados en la pestaña «' + HOJA_RESULTADOS + '»: ' + libro.getUrl());
+}
+
+function letra(n) {
+  let s = '';
+  for (; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s;
+  return s;
+}

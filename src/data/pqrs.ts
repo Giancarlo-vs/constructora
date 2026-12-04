@@ -49,6 +49,7 @@ export const serviciosPqrs = [
   { valor: 'Ensayos de laboratorio', texto: { es: 'Ensayos de laboratorio', en: 'Laboratory testing' } },
   { valor: 'Asesoría geotécnica', texto: { es: 'Asesoría geotécnica', en: 'Geotechnical consulting' } },
   { valor: 'Construcciones civiles', texto: { es: 'Construcciones civiles', en: 'Civil construction' } },
+  { valor: 'Suministro de materiales pétreos', texto: { es: 'Suministro de materiales pétreos', en: 'Supply of aggregates' } },
   { valor: 'Atención, cotización o facturación', texto: { es: 'Atención, cotización o facturación', en: 'Customer service, quotes or invoicing' } },
   { valor: 'Otro', texto: { es: 'Otro', en: 'Other' } },
 ];

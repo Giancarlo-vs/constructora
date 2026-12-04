@@ -18,25 +18,22 @@ export const empresa = {
   fundacion,
   nit: '900.609.918-6',
   telefonos: [
-    { etiqueta: { es: 'Fijo', en: 'Landline' }, numero: '604 815 0611' },
     { etiqueta: { es: 'Celular', en: 'Mobile' }, numero: '320 694 0024' },
     { etiqueta: { es: 'Celular', en: 'Mobile' }, numero: '320 694 0005' },
   ],
   whatsapp: '573206940024', // Solo números, con indicativo 57
   email: 'josealdana45@yahoo.es',
+  emailAdministracion: 'administracion@ingesuelosconcalidad.com',
   direccion: 'Calle 101 No. 97-10, primer piso, Barrio Chinita',
   ciudad: 'Apartadó, Antioquia',
   web: 'https://www.ingesuelosconcalidad.com',
 
-  // URL de un servicio de formularios (Formspree, Web3Forms...).
-  // Si se deja vacío, el formulario de contacto envía el mensaje por WhatsApp.
-  formAction: '',
 
   cifras: [
     { valor: String(new Date().getFullYear() - fundacion), etiqueta: { es: 'años de experiencia', en: 'years of experience' } },
     { valor: String(fundacion), etiqueta: { es: 'año de fundación', en: 'year founded' } },
     { valor: 'Urabá', etiqueta: { es: 'antioqueño y chocoano', en: 'Antioquia and Chocó' } },
-    { valor: '3', etiqueta: { es: 'frentes: obra, consultoría y laboratorio', en: 'areas: construction, consulting and laboratory' } },
+    { valor: '4', etiqueta: { es: 'frentes: obra, consultoría, laboratorio y materiales pétreos', en: 'areas: construction, consulting, laboratory and aggregates' } },
   ],
 };
 

@@ -1,4 +1,4 @@
-// Recibe la encuesta de satisfacción (FO-GC-01) y las PQRSF (FO-GC-02) de la web, las guarda
+// Recibe la encuesta de satisfacción (FO-GC-01), las PQRSF (FO-GC-02) y las solicitudes de cotización de la web, las guarda
 // en la Hoja y envía un aviso por correo. Se instala como proyecto de Apps Script en la cuenta de la empresa.
 // En Configuración del proyecto → Propiedades de la secuencia de comandos van:
 // TURNSTILE_SECRET (clave secreta, nunca en este archivo) y HOJA_ID (identificador de la Hoja,
@@ -6,6 +6,7 @@
 
 const HOJA = 'Respuestas';
 const HOJA_PQRS = 'PQRSF';
+const HOJA_COTIZACIONES = 'Cotizaciones';
 const ZONA = 'America/Bogota';
 
 // Criterio para sugerir una acción correctiva o de mejora (num. 10.2). Lo define el SGC.
@@ -54,6 +55,7 @@ const SERVICIOS_PQRS = [
   'Ensayos de laboratorio',
   'Asesoría geotécnica',
   'Construcciones civiles',
+  'Suministro de materiales pétreos',
   'Atención, cotización o facturación',
   'Otro',
 ];
@@ -62,6 +64,24 @@ const DIAS_RESPUESTA_PQRS = 5;
 // propiedad del script CORREO_PQRSF (admite varias direcciones separadas por comas).
 const CORREO_PQRSF = 'administracion@ingesuelosconcalidad.com';
 const CORREO_VALIDO = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
+// Confirmaciones al solicitante por dirección de correo y hora (evita usar el formulario para enviar spam).
+const CONFIRMACIONES_POR_HORA = 3;
+
+// Correos que reciben cada solicitud de cotización. Se puede cambiar con la propiedad CORREO_COTIZACIONES.
+const CORREO_COTIZACIONES = 'administracion@ingesuelosconcalidad.com,josealdana45@yahoo.es';
+const ENCABEZADOS_COTIZACIONES = [
+  'Recibido',
+  'Nombre',
+  'Empresa',
+  'Teléfono',
+  'Correo',
+  'Servicio de interés',
+  'Mensaje',
+  'Idioma',
+  // Uso interno: lo diligencia la empresa.
+  'Responsable',
+  'Estado / observaciones',
+];
 
 const ENCABEZADOS_PQRS = [
   'Radicado',
@@ -104,13 +124,14 @@ function configurar() {
   const libro = abrirLibro();
   const hoja = prepararHoja(libro, HOJA, ENCABEZADOS);
   prepararHoja(libro, HOJA_PQRS, ENCABEZADOS_PQRS);
+  prepararHoja(libro, HOJA_COTIZACIONES, ENCABEZADOS_COTIZACIONES);
 
   const columna = ENCABEZADOS.indexOf('¿Requiere acción? (sugerido)') + 1;
   const rango = hoja.getRange(2, columna, hoja.getMaxRows() - 1);
   hoja.setConditionalFormatRules([
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Sí').setBackground('#f8c9a0').setRanges([rango]).build(),
   ]);
-  Logger.log('Hoja lista. Encuestas a: ' + Session.getEffectiveUser().getEmail() + ' · PQRSF a: ' + destinoPqrs());
+  Logger.log('Hoja lista. Encuestas a: ' + Session.getEffectiveUser().getEmail() + ' · PQRSF a: ' + destinoPqrs() + ' · Cotizaciones a: ' + destinoCotizaciones());
 }
 
 function prepararHoja(libro, nombre, encabezados) {
@@ -133,6 +154,14 @@ function doPost(e) {
       avisarPqrs(pqrs);
       confirmarPqrs(pqrs);
       return responder({ ok: true, radicado: pqrs.radicado });
+    }
+
+    if (datos.registro === 'cotizacion') {
+      const cotizacion = validarCotizacion(datos);
+      verificarTurnstile(datos.turnstile);
+      guardarCotizacion(cotizacion);
+      avisarCotizacion(cotizacion);
+      return responder({ ok: true });
     }
 
     const encuesta = validar(datos);
@@ -375,15 +404,16 @@ function avisarPqrs(p) {
   }
 }
 
-// Texto fijo, sin nada de lo que escribió el solicitante, y máximo uno por dirección cada hora:
+// Texto fijo, sin nada de lo que escribió el solicitante, y máximo CONFIRMACIONES_POR_HORA por dirección:
 // así el formulario no sirve para enviar mensajes a terceros. Si falla, la solicitud ya quedó radicada.
 function confirmarPqrs(p) {
   if (!CORREO_VALIDO.test(p.correo)) return;
   try {
     const cache = CacheService.getScriptCache();
     const clave = 'confirmacion:' + p.correo.toLowerCase();
-    if (cache.get(clave)) return;
-    cache.put(clave, '1', 3600);
+    const enviadas = Number(cache.get(clave) || 0);
+    if (enviadas >= CONFIRMACIONES_POR_HORA) return;
+    cache.put(clave, String(enviadas + 1), 3600);
 
     const empresa = 'Ingesuelos Concalidad S.A.S.';
     const mensaje =
@@ -397,6 +427,69 @@ function confirmarPqrs(p) {
             cuerpo: `Hola:\n\nRecibimos su solicitud. Su número de radicado es ${p.radicado}.\nLe responderemos en un plazo máximo de ${DIAS_RESPUESTA_PQRS} días hábiles.\n\nSi usted no realizó esta solicitud, por favor ignore este mensaje.\n\n${empresa}`,
           };
     MailApp.sendEmail(p.correo, mensaje.asunto, mensaje.cuerpo, { name: empresa });
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// ---------------------------------------------------------------- Cotizaciones
+
+function validarCotizacion(d) {
+  const c = {
+    nombre: texto(d.nombre, 150),
+    empresa: texto(d.empresa, 150),
+    telefono: texto(d.telefono, 40),
+    correo: texto(d.correo, 150),
+    servicio: texto(d.servicio, 120),
+    mensaje: texto(d.mensaje, 3000),
+    idioma: d.idioma === 'en' ? 'en' : 'es',
+  };
+  if (!c.nombre || !c.telefono || !c.mensaje) fallo('incompleta');
+  if (c.correo && !CORREO_VALIDO.test(c.correo)) fallo('correo');
+  return c;
+}
+
+function guardarCotizacion(c) {
+  const fila = [
+    Utilities.formatDate(new Date(), ZONA, 'yyyy-MM-dd HH:mm'),
+    c.nombre,
+    c.empresa,
+    c.telefono,
+    c.correo,
+    c.servicio,
+    c.mensaje,
+    c.idioma,
+    '',
+    '',
+  ];
+  abrirLibro().getSheetByName(HOJA_COTIZACIONES).appendRow(fila.map(seguro));
+}
+
+function destinoCotizaciones() {
+  return PropertiesService.getScriptProperties().getProperty('CORREO_COTIZACIONES') || CORREO_COTIZACIONES;
+}
+
+// Si el correo falla, la solicitud ya quedó guardada en la Hoja: no se informa error al cliente.
+function avisarCotizacion(c) {
+  try {
+    const asunto = `Cotización: ${c.servicio || 'sin servicio'} – ${c.nombre}`.replace(/[\r\n]+/g, ' ');
+    const cuerpo = [
+      `Nombre: ${c.nombre}`,
+      `Empresa: ${c.empresa || '—'}`,
+      `Teléfono: ${c.telefono}`,
+      `Correo: ${c.correo || '—'}`,
+      `Servicio de interés: ${c.servicio || '—'}`,
+      `Idioma de la página: ${c.idioma === 'en' ? 'inglés' : 'español'}`,
+      '',
+      'Mensaje:',
+      c.mensaje,
+      '',
+      `Registro completo (cuenta ${Session.getEffectiveUser().getEmail()}): ${abrirLibro().getUrl()}`,
+    ].join('\n');
+    // Con "Responder" se le escribe directamente al cliente, si dejó su correo.
+    const opciones = { name: 'Cotización – Página web' };
+    if (c.correo) opciones.replyTo = c.correo;
+    MailApp.sendEmail(destinoCotizaciones(), asunto, cuerpo, opciones);
   } catch (error) {
     console.error(error);
   }
